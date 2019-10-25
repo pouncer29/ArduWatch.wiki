@@ -1,6 +1,6 @@
 # Watch Features
 -----------------
-The Ardu Watch utilizes an Adafruit [Ultimate GPS](https://learn.adafruit.com/adafruit-ultimate-gps/overveiw) to Collect and provide metrics to the watch. These Features are divided into the following Feature classes:
+The Ardu Watch utilizes an Adafruit [Ultimate GPS](https://learn.adafruit.com/adafruit-ultimate-gps/overveiw) to Collect and provide metrics to the watch via an Adafruit 12 LED [NeoPixel](https://learn.adafruit.com/adafruit-neopixel-uberguide/the-magic-of-neopixels) Ring. These Features are divided into the following Feature classes:
 
 ## Clock
 - Parses time info from the gps and displays it in an analog format
