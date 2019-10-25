@@ -1,6 +1,5 @@
 Welcome to the ArduWatch wiki!
 # The ArduWatch 
 
-## [[Feature Components|Watch-Features]]
-[[Link Text|nameofwikipage]]
+### [[Feature Components|Watch-Features]]
  The abilities of the watch.
