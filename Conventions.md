@@ -46,23 +46,34 @@ Clock::Clock(){
   	         three) colour values of the hands that intersect there.
 
  */
-  
- */
-void Speedometer::setDial(uint8_t speedIdx,Adafruit_NeoPixel* ring){	
+void Clock::placeHands(uint8_t hrIdx,uint8_t minIdx,uint8_t secIdx,Adafruit_NeoPixel* ring){
+
+	//Grab our modified minute colour.
+	face->modMinColour(gears->getCurTime(),ring); 
+
+	//Assign colours accordingly
+	//Base case: No Overlap regular
+	ring->setPixelColor(hrIdx,face->hrColour);
+	ring->setPixelColor(minIdx,face->minColour);
+	ring->setPixelColor(secIdx,face->secColour);
+
+	// Otherwise: If Hands Cross, Their indicies will be the same so I average their set colours.
+	//This particularly nasty block is only so nasty because I take the average of an average. will work on shortening
+	if (secIdx == minIdx && minIdx == hrIdx)
+		ring->setPixelColor(minIdx,face->getAverageCross((face->getAverageCross(face->secColour,face->minColour)),face->hrColour));
+	else if(secIdx == minIdx)
+		ring->setPixelColor(minIdx,face->getAverageCross(face->secColour,face->minColour));
+	else if(secIdx == hrIdx)
+		ring->setPixelColor(hrIdx,face->getAverageCross(face->secColour,face->hrColour));
+	else if(hrIdx == minIdx)
+		ring->setPixelColor(hrIdx, face->getAverageCross(face->hrColour,face->minColour));
 	
-	//Regular offset Assignment
-	if(speedIdx >= 6 && speedIdx < 9){
-		setRegionA(speedIdx,ring);
-	}
-	else if(speedIdx >= 9 && speedIdx < 12){
-		setRegionA(8,ring);
-		setRegionB(speedIdx,ring);
-	}
-	else if(speedIdx >= 0 && speedIdx < 4){
-		setRegionA(8,ring);
-		setRegionB(12,ring); // ensuring complete zone coverage by giving upper range bound
-		setRegionC(speedIdx,ring); 
-	}	
+	//Remove Tail
+	removeTail(hrIdx-1,hrIdx,minIdx,secIdx,ring);
+	removeTail(minIdx-1,hrIdx,minIdx,secIdx,ring);
+	removeTail(secIdx-1,hrIdx,minIdx,secIdx,ring);
+	
+	ring->show();	
 	return;
 }
 ```
