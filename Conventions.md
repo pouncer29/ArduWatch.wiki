@@ -31,18 +31,21 @@ Clock::Clock(){
      - the value being returned
 
 ```CPP
-/* placeNeedle()
-	precond: speed is set
-	postcond: speed is displayed
+/** placeHands()
+   @precond:  None
+   @postcond: Color values are assigned to their designated indicies (times)
   
-	paramaters: speedIdx - the index at which our current speed is mapped to.
- 						 - speed in kilometers per hour
+   @param: hrIdx - representing the position of the hour hand on our ring.
+   @param: minIdx - representing the position of the minute hand on our ring.
+   @param: secIdx - representing the position of the second hand on our ring.
+   @param  ring - the NeoPixel ring to display the time on.
   
-	Synopsis: Takes a speed in and puts it through a series of if statements to determine
-			  which speed quadrants need to be illuminated.
-			  Note- with each progressive region, the overlap is overwritten by the higher speed's colour.
-  
-	return: nothing
+   @Synopsis: Grabs the current time from gears and uses it to modify the minute colour. then
+   		     assigns the appropriate colour of hand to each 'hand' or 'index' in the ring.
+  	         in the case that the hands overlap we call getAverageCross() with the two (or sometimes
+  	         three) colour values of the hands that intersect there.
+
+ */
   
  */
 void Speedometer::setDial(uint8_t speedIdx,Adafruit_NeoPixel* ring){	
