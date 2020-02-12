@@ -13,3 +13,6 @@ The Ardu Watch utilizes an Adafruit [Ultimate GPS](https://learn.adafruit.com/ad
 
 ## Flashlight/Party Mode
 - A flashlight and a Party. Does No GPS required. 
+
+## Debug Mode
+- todo
